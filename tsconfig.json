@@ -10,7 +10,8 @@
     "outDir": "dist",
     "rootDir": "src",
     "declaration": false,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "types": ["node"]
   },
   "include": ["src"]
 }
