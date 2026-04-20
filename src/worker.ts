@@ -311,10 +311,11 @@ const plugin = definePlugin({
     ctx.tools.register(
       "query-knowledge-base",
       {
+        displayName: "Query knowledge base",
         description:
           "Pesquisa documentos na base de conhecimento usando AnythingLLM. " +
           "Retorna trechos relevantes e fontes para a consulta informada.",
-        parameters: {
+        parametersSchema: {
           type: "object" as const,
           properties: {
             workspaceSlug: {
@@ -353,8 +354,10 @@ const plugin = definePlugin({
               : "";
 
           return {
-            result: data.textResponse + sourcesText,
-            sources: data.sources ?? [],
+            content: data.textResponse + sourcesText,
+            data: {
+              sources: data.sources ?? [],
+            },
           };
         } catch (err) {
           throw new Error(`Falha ao consultar base de conhecimento: ${String(err)}`);

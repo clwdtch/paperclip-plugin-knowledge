@@ -189,7 +189,7 @@ export function KnowledgePage(_props: PluginPageProps) {
     success: "#4caf50",
   };
 
-  const s: Record<string, React.CSSProperties> = {
+  const s = {
     page: {
       display: "flex",
       flexDirection: "column",
@@ -198,7 +198,7 @@ export function KnowledgePage(_props: PluginPageProps) {
       color: colors.text,
       fontFamily: "system-ui, sans-serif",
       fontSize: "14px",
-    },
+    } as React.CSSProperties,
     header: {
       padding: "20px 24px 0",
       borderBottom: `1px solid ${colors.border}`,
@@ -230,7 +230,7 @@ export function KnowledgePage(_props: PluginPageProps) {
       flex: 1,
       overflowY: "auto",
       padding: "24px",
-    },
+    } as React.CSSProperties,
     section: {
       marginBottom: "24px",
     },
